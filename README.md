@@ -13,7 +13,7 @@ A lightweight, zero-dependency Chrome/Chromium extension (Manifest V3) designed 
 ## ✨ Features
 
 * **Multi-Layer Detection Engine:**
-  1. **Official Synthetic Media Label Detection:** Detects YouTube's built-in *"Altered or synthetic content"* / *"How this content was made"* (`Yapay zekayla oluşturuldu`) disclosures even when the video title contains zero AI keywords.
+  1. **Official Synthetic Media Label Detection:** Detects YouTube's built-in *"Altered or synthetic content"* / *"How this content was made"* (*"Made with AI"*) disclosures even when the video title contains zero AI keywords.
   2. **Queued Background Metadata Scanner:** Silently inspects video metadata in throttled batches (`3 concurrent requests`) before you even click a card on your feed.
   3. **Smart AI Music Mix Heuristic:** Flags unlabeled 40+ minute AI-generated music compilations (e.g., *"Slow Blues & Whiskey Mood"*, *"Gentleman Dark Blues Vol.3"*) based on prompt patterns and channel signatures while sparing legitimate artists and official YouTube Mixes.
 * **Auto-Skip in Player:** Automatically skips AI songs/videos during playlist or autoplay sessions with a non-intrusive toast notification.
