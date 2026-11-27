@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 340px;
+      min-height: 450px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #18181b;
+      color: #f4f4f5;
+      margin: 0;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 14px;
+      margin: 0;
+      color: #ef4444;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      background: #27272a;
+      color: #a1a1aa;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+    select {
+      background: #27272a;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      outline: none;
+    }
+    .power-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #27272a;
+      border: 1px solid #3f3f46;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .power-row.paused { border-color: #eab308; color: #eab308; }
+    .power-row.active { border-color: #22c55e; color: #22c55e; }
+    .controls-wrapper.disabled { opacity: 0.45; pointer-events: none; }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #27272a;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    label {
+      font-size: 11.5px;
+      color: #a1a1aa;
+      display: block;
+      margin: 8px 0 4px 0;
+    }
+    textarea {
+      width: 100%;
+      background: #09090b;
+      color: #e4e4e7;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 12px;
+      resize: vertical;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+    button {
+      width: 100%;
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+    button:hover { background: #dc2626; }
+    .status {
+      font-size: 11px;
+      color: #22c55e;
+      text-align: center;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🚫 YouTube AI Blocker</h2>
+    <div class="header-right">
+      <span class="badge" id="blockedCount">0 engellendi</span>
+      <select id="langSelect">
+        <option value="tr">TR</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="power-row active" id="powerRow">
+    <span id="lblPowerStatus">🟢 Eklenti Aktif</span>
+    <input type="checkbox" id="isEnabled" checked>
+  </div>
+
+  <div class="controls-wrapper" id="controlsWrapper">
+    <div class="setting-row">
+      <span id="lblAutoSkip">AI Şarkı/Video Otomatik Atla</span>
+      <input type="checkbox" id="autoSkip" checked>
+    </div>
+
+    <div class="setting-row">
+      <span id="lblHideCards">Ana Sayfa Kartlarını Gizle</span>
+      <input type="checkbox" id="hideCards" checked>
+    </div>
+
+    <div class="setting-row">
+      <span id="lblHeuristic">Akıllı AI Müzik Derlemesi Filtresi</span>
+      <input type="checkbox" id="heuristicMusicFilter" checked>
+    </div>
+
+    <label for="keywords" id="lblKeywords">Yasaklı Kelimeler (virgülle ayır):</label>
+    <textarea id="keywords" rows="3"></textarea>
+
+    <label for="channels" id="lblChannels">Kara Liste Kanallar (virgülle ayır):</label>
+    <textarea id="channels" rows="2"></textarea>
+
+    <button id="saveBtn">Ayarları Kaydet & Uygula</button>
+  </div>
+
+  <div class="status" id="statusMsg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
